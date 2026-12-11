@@ -92,6 +92,12 @@ public static class ARM64
 	public static readonly BaseInstruction Umull32 = new Umull32();
 	public static readonly BaseInstruction Smaddl = new Smaddl();
 	public static readonly BaseInstruction Umaddl = new Umaddl();
+	public static readonly BaseInstruction Msub32 = new Msub32();
+	public static readonly BaseInstruction Msub64 = new Msub64();
+	public static readonly BaseInstruction Smsubl = new Smsubl();
+	public static readonly BaseInstruction Umsubl = new Umsubl();
+	public static readonly BaseInstruction Smulh = new Smulh();
+	public static readonly BaseInstruction Umulh = new Umulh();
 	public static readonly BaseInstruction Rev32 = new Rev32();
 	public static readonly BaseInstruction Rev64 = new Rev64();
 	public static readonly BaseInstruction Rev16_32 = new Rev16_32();

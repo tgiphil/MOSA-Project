@@ -1368,7 +1368,7 @@
 			"Description": "Multiply",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register]",
+					"Condition": "[gpr32result32noflags][gpr32nosp]",
 					"Encoding": "0|00110|11000|[rm]|0|11111|[rn]|[rd]",
 					"Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2"
 				}
@@ -1384,7 +1384,7 @@
 			"Description": "Multiply",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register]",
+					"Condition": "[gpr64result64noflags][gpr64nosp]",
 					"Encoding": "1|00110|11000|[rm]|0|11111|[rn]|[rd]",
 					"Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2"
 				}
@@ -1399,7 +1399,7 @@
 			"Description": "Multiply and add",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register][register]",
+					"Condition": "[gpr32result32noflags][gpr32nosp][gpr32nosp]",
 					"Encoding": "0|00110|11000|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3"
 				}
@@ -1414,7 +1414,7 @@
 			"Description": "Multiply and add",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register][register]",
+					"Condition": "[gpr64result64noflags][gpr64nosp][gpr64nosp]",
 					"Encoding": "1|00110|11000|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3"
 				}
@@ -1431,7 +1431,7 @@
 			"OpcodeEncodingAppend": "rd=reg5:r,ra=11111",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register]",
+					"Condition": "[gpr32result64noflags][gpr32nosp]",
 					"Encoding": "1001|1011|001|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rn=reg5:o1,rm=reg5:o2"
 				}
@@ -1448,7 +1448,7 @@
 			"OpcodeEncodingAppend": "rd=reg5:r,ra=11111",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register]",
+					"Condition": "[gpr32result64noflags][gpr32nosp]",
 					"Encoding": "1001|1011|101|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rn=reg5:o1,rm=reg5:o2"
 				}
@@ -1463,7 +1463,7 @@
 			"Description": "Signed 32-bit multiply and 64-bit accumulate",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register][register]",
+					"Condition": "[gpr32result64noflags][gpr32nosp][gpr64nosp]",
 					"Encoding": "1001|1011|001|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rn=reg5:o1,rm=reg5:o2,ra=reg5:o3,rd=reg5:r"
 				}
@@ -1478,10 +1478,78 @@
 			"Description": "Unsigned 32-bit multiply and 64-bit accumulate",
 			"OpcodeEncoding": [
 				{
-					"Condition": "[register][register][register]",
+					"Condition": "[gpr32result64noflags][gpr32nosp][gpr64nosp]",
 					"Encoding": "1001|1011|101|[rm]|0|[ra]|[rn]|[rd]",
 					"Append": "rn=reg5:o1,rm=reg5:o2,ra=reg5:o3,rd=reg5:r"
 				}
+			]
+		},
+		{
+			"Name": "Msub32",
+			"FamilyName": "ARM64",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 3,
+			"ResultCount": 1,
+			"Description": "Subtract a 32-bit product from the accumulator",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr32result32noflags][gpr32nosp][gpr32nosp]", "Encoding": "0|00110|11000|[rm]|1|[ra]|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3" }
+			]
+		},
+		{
+			"Name": "Msub64",
+			"FamilyName": "ARM64",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 3,
+			"ResultCount": 1,
+			"Description": "Subtract a 64-bit product from the accumulator",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr64result64noflags][gpr64nosp][gpr64nosp]", "Encoding": "1|00110|11000|[rm]|1|[ra]|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3" }
+			]
+		},
+		{
+			"Name": "Smsubl",
+			"FamilyName": "ARM64",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 3,
+			"ResultCount": 1,
+			"Description": "Subtract a signed 32-bit product from a 64-bit accumulator",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr32result64noflags][gpr32nosp][gpr64nosp]", "Encoding": "1001|1011|001|[rm]|1|[ra]|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3" }
+			]
+		},
+		{
+			"Name": "Umsubl",
+			"FamilyName": "ARM64",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 3,
+			"ResultCount": 1,
+			"Description": "Subtract an unsigned 32-bit product from a 64-bit accumulator",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr32result64noflags][gpr32nosp][gpr64nosp]", "Encoding": "1001|1011|101|[rm]|1|[ra]|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2,ra=reg5:o3" }
+			]
+		},
+		{
+			"Name": "Smulh",
+			"FamilyName": "ARM64",
+			"Commutative": "true",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 2,
+			"ResultCount": 1,
+			"Description": "Return the high 64 bits of a signed 64-bit product",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr64result64noflags][gpr64nosp]", "Encoding": "1001|1011|010|[rm]|0|11111|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2" }
+			]
+		},
+		{
+			"Name": "Umulh",
+			"FamilyName": "ARM64",
+			"Commutative": "true",
+			"FlagsUnchanged": "NZCV",
+			"OperandCount": 2,
+			"ResultCount": 1,
+			"Description": "Return the high 64 bits of an unsigned 64-bit product",
+			"OpcodeEncoding": [
+				{ "Condition": "[gpr64result64noflags][gpr64nosp]", "Encoding": "1001|1011|110|[rm]|0|11111|[rn]|[rd]", "Append": "rd=reg5:r,rn=reg5:o1,rm=reg5:o2" }
 			]
 		},
 		{

@@ -22,7 +22,7 @@ public sealed class Umaddl : ARM64Instruction
 		System.Diagnostics.Debug.Assert(node.OperandCount == 3);
 		System.Diagnostics.Debug.Assert(opcodeEncoder.CheckOpcodeAlignment());
 
-		if (node.Operand1.IsPhysicalRegister && node.Operand2.IsPhysicalRegister && node.Operand3.IsPhysicalRegister)
+		if (node.Operand1.IsPhysicalRegister && node.Operand1.Register.IsInteger && node.Operand1.IsInt32 && node.Operand1.Register.RegisterCode != 31 && node.Result.IsPhysicalRegister && node.Result.Register.IsInteger && node.Result.IsInt64 && node.Result.Register.RegisterCode != 31 && !node.IsSetFlags && node.Operand2.IsPhysicalRegister && node.Operand2.Register.IsInteger && node.Operand2.IsInt32 && node.Operand2.Register.RegisterCode != 31 && node.Operand3.IsPhysicalRegister && node.Operand3.Register.IsInteger && node.Operand3.IsInt64 && node.Operand3.Register.RegisterCode != 31)
 		{
 			opcodeEncoder.Append4Bits(0b1001);
 			opcodeEncoder.Append4Bits(0b1011);

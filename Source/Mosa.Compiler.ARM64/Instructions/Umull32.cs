@@ -24,7 +24,7 @@ public sealed class Umull32 : ARM64Instruction
 		System.Diagnostics.Debug.Assert(node.OperandCount == 2);
 		System.Diagnostics.Debug.Assert(opcodeEncoder.CheckOpcodeAlignment());
 
-		if (node.Operand1.IsPhysicalRegister && node.Operand2.IsPhysicalRegister)
+		if (node.Operand1.IsPhysicalRegister && node.Operand1.Register.IsInteger && node.Operand1.IsInt32 && node.Operand1.Register.RegisterCode != 31 && node.Result.IsPhysicalRegister && node.Result.Register.IsInteger && node.Result.IsInt64 && node.Result.Register.RegisterCode != 31 && !node.IsSetFlags && node.Operand2.IsPhysicalRegister && node.Operand2.Register.IsInteger && node.Operand2.IsInt32 && node.Operand2.Register.RegisterCode != 31)
 		{
 			opcodeEncoder.Append4Bits(0b1001);
 			opcodeEncoder.Append4Bits(0b1011);
