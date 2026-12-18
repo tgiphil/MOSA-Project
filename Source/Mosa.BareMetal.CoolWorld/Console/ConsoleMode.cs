@@ -20,13 +20,12 @@ public static class ConsoleMode
 
 		System.Console.BackgroundColor = ConsoleColor.Black;
 		System.Console.ForegroundColor = ConsoleColor.White;
-		System.Console.Clear();
 
 		AppManager.Execute("ShowISA");
 		AppManager.Execute("ShowPCI");
-		AppManager.Execute("ShowDisks");
 		AppManager.Execute("ShowCPU");
-		AppManager.Execute("ShowFS");
+		//AppManager.Execute("ShowDisks");
+		//AppManager.Execute("ShowFS");
 		AppManager.Execute("Shell");
 
 		System.Console.WriteLine("User has decided to exit out of shell.");
