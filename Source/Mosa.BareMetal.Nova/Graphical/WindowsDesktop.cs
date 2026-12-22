@@ -99,6 +99,7 @@ internal static class WindowsDesktop
 		ShowProgress(display, "Loading wallpaper...", 1);
 		var compositor = new Compositor(display);
 		NovaBitmap bitmap = null;
+		var proceduralWallpaper = BootOptions.IsValue("wallpaper", "mosa");
 		if (BootOptions.IsValue("wallpaper", "nova"))
 		{
 			var data = File.ReadAllBytes("NOVA.BMP");
@@ -111,8 +112,19 @@ internal static class WindowsDesktop
 			ShowProgress(display, "Drawing wallpaper...", 2);
 			bitmap.DrawTo(compositor.Background);
 		}
+		else if (proceduralWallpaper)
+		{
+			ShowProgress(display, "Drawing wallpaper...", 2);
+			MosaWallpaperRenderer.Render(compositor.Background);
+		}
 		else
 			Backgrounds.FillLinear(compositor.Background, 0xFF001838, 0xFF004868, true);
+
+		if (BootOptions.IsValue("wallpaper-only", "1"))
+		{
+			ShowWallpaper(display, compositor, bitmap, proceduralWallpaper);
+			return;
+		}
 
 		ShowProgress(display, "Creating windows...", 3);
 		var manager = new WindowManager(compositor);
@@ -469,6 +481,8 @@ internal static class WindowsDesktop
 					compositor.ResizeDisplay();
 					if (bitmap != null)
 						bitmap.DrawTo(compositor.Background);
+					else if (proceduralWallpaper)
+						MosaWallpaperRenderer.Render(compositor.Background);
 					else
 						Backgrounds.FillLinear(compositor.Background, 0xFF001838, 0xFF004868, true);
 					compositor.Resize(taskbar.SurfaceWindow, display.Width, DockHeight);
@@ -538,6 +552,37 @@ internal static class WindowsDesktop
 			HAL.Yield();
 			if (!activity)
 				Scheduler.IdleForStatistics();
+		}
+	}
+
+	private static void ShowWallpaper(IDisplay display, Compositor compositor, NovaBitmap bitmap, bool proceduralWallpaper)
+	{
+		compositor.Render();
+		Debug.WriteLine("Nova wallpaper-only display started.");
+		var frequency = Platform.GetPerformanceCounterFrequency();
+		var counterMask = Platform.GetPerformanceCounterMask();
+		var lastSample = Platform.ReadPerformanceCounter();
+		for (;;)
+		{
+			var now = Platform.ReadPerformanceCounter();
+			if (frequency != 0 && ((now - lastSample) & counterMask) >= frequency)
+			{
+				lastSample = now;
+				if (display is GraphicsDeviceDisplay gpu && gpu.TryResize())
+				{
+					compositor.ResizeDisplay();
+					if (bitmap != null)
+						bitmap.DrawTo(compositor.Background);
+					else if (proceduralWallpaper)
+						MosaWallpaperRenderer.Render(compositor.Background);
+					else
+						Backgrounds.FillLinear(compositor.Background, 0xFF001838, 0xFF004868, true);
+					compositor.Render();
+					Debug.WriteLine("Nova wallpaper-only resized: " + display.Width + "x" + display.Height);
+				}
+			}
+			HAL.Yield();
+			Scheduler.IdleForStatistics();
 		}
 	}
 

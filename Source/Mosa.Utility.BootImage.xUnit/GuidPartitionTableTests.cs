@@ -231,7 +231,16 @@ public class GuidPartitionTableTests
 			return (uint)(BinaryPrimitives.ReadUInt16LittleEndian(directory.AsSpan(offset + 26))
 				| (BinaryPrimitives.ReadUInt16LittleEndian(directory.AsSpan(offset + 20)) << 16));
 		}
-		throw new Xunit.Sdk.XunitException($"Missing FAT entry: {name}");
+		var names = new List<string>();
+		for (var offset = 0; offset < directory.Length; offset += 32)
+		{
+			if (directory[offset] == 0x00)
+				break;
+			if (directory[offset] == 0xe5)
+				continue;
+			names.Add(System.Text.Encoding.ASCII.GetString(directory, offset, 11));
+		}
+		throw new Xunit.Sdk.XunitException($"Missing FAT entry: {name}; found: {string.Join(", ", names)}");
 	}
 
 	[Theory]
